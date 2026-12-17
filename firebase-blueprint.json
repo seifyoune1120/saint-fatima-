@@ -1,0 +1,1293 @@
+{
+  "entities": {
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Connectivity health check document for Firestore startup validation.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Health check status indicator."
+        }
+      },
+      "required": ["status"]
+    },
+    "SuperAdminConfig": {
+      "title": "SuperAdminConfig",
+      "description": "Immutable binding between the designated Primary Super Administrator email and their verified Firebase user ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "boundAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "boundAt"]
+    },
+    "CommunitySettings": {
+      "title": "CommunitySettings",
+      "description": "Super Admin managed community governance toggles and privacy disclosure notice.",
+      "type": "object",
+      "properties": {
+        "privacyNotice": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "directMessagingEnabled": { "type": "boolean" },
+        "groupCreationEnabled": { "type": "boolean" },
+        "fileSharingEnabled": { "type": "boolean" },
+        "regularAdminCanRestrict": { "type": "boolean" },
+        "regularAdminCanManageGroups": { "type": "boolean" },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "privacyNotice",
+        "directMessagingEnabled",
+        "groupCreationEnabled",
+        "fileSharingEnabled",
+        "regularAdminCanRestrict",
+        "regularAdminCanManageGroups",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "ClassSettings": {
+      "title": "ClassSettings",
+      "description": "Permanent class metadata, IGCSE exam countdown target, and website configuration.",
+      "type": "object",
+      "properties": {
+        "finalExamTargetIso": { "type": "string", "maxLength": 40 },
+        "finalExamLabel": { "type": "string", "maxLength": 160 },
+        "finalExamZeroMessage": { "type": "string", "maxLength": 400 },
+        "classYearGroup": { "type": "string", "maxLength": 80 },
+        "classProgramme": { "type": "string", "maxLength": 80 },
+        "classSession": { "type": "string", "maxLength": 80 },
+        "classCountry": { "type": "string", "maxLength": 80 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "finalExamTargetIso",
+        "finalExamLabel",
+        "finalExamZeroMessage",
+        "classYearGroup",
+        "classProgramme",
+        "classSession",
+        "classCountry",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "GlobalThemeConfig": {
+      "title": "GlobalThemeConfig",
+      "description": "Super Admin controlled global visual theme (Classic, Christmas, Ramadan) and automatic Birthday Celebration System configuration.",
+      "type": "object",
+      "properties": {
+        "activeTheme": { "type": "string", "enum": ["classic", "christmas", "ramadan", "birthday"] },
+        "birthdaySystemEnabled": { "type": "boolean" },
+        "birthdayHeadline": { "type": "string", "maxLength": 160 },
+        "birthdayMessage": { "type": "string", "maxLength": 400 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "activeTheme",
+        "birthdaySystemEnabled",
+        "birthdayHeadline",
+        "birthdayMessage",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "BirthdayCelebrationState": {
+      "title": "BirthdayCelebrationState",
+      "description": "Per-user per-year birthday celebration display tracking stored privately under /users/{userId}/private/birthday_state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastCelebratedYear": { "type": "integer" },
+        "lastCelebratedDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "lastCelebratedYear", "lastCelebratedDate", "updatedAt"]
+    },
+    "AdminRegistryEntry": {
+      "title": "AdminRegistryEntry",
+      "description": "Authoritative Firestore registry of delegated Class Administrators managed exclusively by the Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "assignedByUid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "assignedByUid", "createdAt", "updatedAt"]
+    },
+    "PublicStudentProfile": {
+      "title": "PublicStudentProfile",
+      "description": "Non-PII class profile metadata for Year 10 – Class 10 D students.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "className": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "studentNumber": { "type": "string", "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 1200 },
+        "aboutMe": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "admin", "super_admin"] },
+        "points": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "className", "studentNumber", "avatarUrl", "role", "points", "createdAt", "updatedAt"]
+    },
+    "PrivateStudentInfo": {
+      "title": "PrivateStudentInfo",
+      "description": "Strictly owner- and admin-restricted personally identifiable student details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "dateOfBirth": { "type": "string", "maxLength": 10 },
+        "birthdayVisibility": { "type": "string", "enum": ["month_day_only", "full_day", "hidden"] },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "emailNotifications": { "type": "boolean" },
+        "whatsappNotifications": { "type": "boolean" },
+        "whatsappConsent": { "type": "boolean" },
+        "birthdayCelebratedYear": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "dateOfBirth", "birthdayVisibility", "updatedAt"]
+    },
+    "CommunityPrefsRecord": {
+      "title": "CommunityPrefsRecord",
+      "description": "Per-user Class Community notification preferences stored at /users/{userId}/communityPrefs/prefs.",
+      "type": "object",
+      "properties": {
+        "muteAll": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyMentions": { "type": "boolean" },
+        "notifyReplies": { "type": "boolean" },
+        "notifyPolls": { "type": "boolean" },
+        "notifyFiles": { "type": "boolean" },
+        "notifyPins": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["muteAll", "notifyMessages", "notifyMentions", "notifyReplies", "notifyPolls", "notifyFiles", "notifyPins", "updatedAt"]
+    },
+    "SubjectRecord": {
+      "title": "SubjectRecord",
+      "description": "Permanent IGCSE subject entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "board": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 30 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "sortOrder": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "board", "code", "accentColor", "description", "sortOrder", "isDeleted", "updatedAt"]
+    },
+    "LessonRecord": {
+      "title": "LessonRecord",
+      "description": "Permanent lesson or revision resource in the Learning Library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unit": { "type": "string", "maxLength": 160 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "chapter": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "materialType": { "type": "string", "enum": ["lesson", "worksheet", "past_paper", "revision_guide", "pdf"] },
+        "summary": { "type": "string", "maxLength": 5000 },
+        "writtenExplanation": { "type": "string", "maxLength": 20000 },
+        "stepByStep": { "type": "string", "maxLength": 20000 },
+        "workedExamples": { "type": "string", "maxLength": 20000 },
+        "definitions": { "type": "string", "maxLength": 20000 },
+        "revisionNotes": { "type": "string", "maxLength": 20000 },
+        "examQuestions": { "type": "string", "maxLength": 20000 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentUrl": { "type": "string", "maxLength": 1200 },
+        "attachmentMime": { "type": "string", "maxLength": 120 },
+        "extractedText": { "type": "string", "maxLength": 50000 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "subjectId",
+        "unit",
+        "topic",
+        "chapter",
+        "title",
+        "materialType",
+        "summary",
+        "attachmentName",
+        "attachmentUrl",
+        "createdByUid",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeworkRecord": {
+      "title": "HomeworkRecord",
+      "description": "Permanent published homework assignment stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "board": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "instructions": { "type": "string", "maxLength": 5000 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentUrl": { "type": "string", "maxLength": 1200 },
+        "datePublished": { "type": "string", "maxLength": 30 },
+        "deadlineDate": { "type": "string", "maxLength": 20 },
+        "deadlineTime": { "type": "string", "maxLength": 20 },
+        "className": { "type": "string", "maxLength": 80 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "maxLength": 40 },
+        "deletedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "subjectId",
+        "subjectName",
+        "board",
+        "title",
+        "description",
+        "instructions",
+        "attachmentName",
+        "attachmentUrl",
+        "datePublished",
+        "deadlineDate",
+        "deadlineTime",
+        "className",
+        "createdByUid",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeworkSubmissionRecord": {
+      "title": "HomeworkSubmissionRecord",
+      "description": "Permanent per-student homework completion and submission record.",
+      "type": "object",
+      "properties": {
+        "homeworkId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homeworkId", "userId", "completed", "completedAt", "notes", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Permanent IGCSE Pop Quiz and its structured questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published", "scheduled"] },
+        "scheduledAt": { "type": "string", "maxLength": 40 },
+        "pointsReward": { "type": "integer" },
+        "questions": { "type": "array" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "subjectId",
+        "topic",
+        "title",
+        "description",
+        "durationMinutes",
+        "status",
+        "scheduledAt",
+        "pointsReward",
+        "questions",
+        "createdByUid",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttemptRecord": {
+      "title": "QuizAttemptRecord",
+      "description": "Permanent student quiz result and grading history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "score": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "pointsAwarded": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "startedAt": { "type": "string", "maxLength": 40 },
+        "submittedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "quizId",
+        "userId",
+        "score",
+        "maxScore",
+        "percentage",
+        "pointsAwarded",
+        "status",
+        "startedAt",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "Permanent exam timetable entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "examType": { "type": "string", "maxLength": 80 },
+        "examDate": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "durationMinutes": { "type": "integer" },
+        "room": { "type": "string", "maxLength": 120 },
+        "syllabusTopics": { "type": "string", "maxLength": 2000 },
+        "boardPaperCode": { "type": "string", "maxLength": 60 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "subjectId",
+        "title",
+        "examType",
+        "examDate",
+        "startTime",
+        "durationMinutes",
+        "room",
+        "syllabusTopics",
+        "boardPaperCode",
+        "createdByUid",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnnouncementRecord": {
+      "title": "AnnouncementRecord",
+      "description": "Permanent class announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "category": { "type": "string", "enum": ["important", "homework", "exam", "timetable", "event", "birthday", "study_group"] },
+        "pinned": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "category", "pinned", "authorName", "authorUid", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "TimetableSlotRecord": {
+      "title": "TimetableSlotRecord",
+      "description": "Permanent weekly class timetable slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dayOfWeek": { "type": "string", "enum": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] },
+        "periodNumber": { "type": "integer" },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 120 },
+        "room": { "type": "string", "maxLength": 80 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "slotType": { "type": "string", "enum": ["lesson", "lab", "break", "revision"] },
+        "isDeleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "dayOfWeek",
+        "periodNumber",
+        "startTime",
+        "endTime",
+        "subjectId",
+        "label",
+        "room",
+        "teacherName",
+        "slotType",
+        "isDeleted",
+        "updatedAt"
+      ]
+    },
+    "CalendarEventRecord": {
+      "title": "CalendarEventRecord",
+      "description": "Permanent school/class calendar event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "eventTime": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "enum": ["school_event", "class_activity", "important_date"] },
+        "location": { "type": "string", "maxLength": 160 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "eventDate", "eventTime", "category", "location", "createdByUid", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "StudyGroupRecord": {
+      "title": "StudyGroupRecord",
+      "description": "Permanent study group record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "creatorName": { "type": "string", "maxLength": 120 },
+        "isArchived": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "subjectId", "createdByUid", "creatorName", "isArchived", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "StudyGroupMessageRecord": {
+      "title": "StudyGroupMessageRecord",
+      "description": "Permanent study group message inside /studyGroups/{groupId}/messages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentUrl": { "type": "string", "maxLength": 1200 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "senderUid", "senderName", "content", "attachmentName", "attachmentUrl", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "StudyGroupFileRecord": {
+      "title": "StudyGroupFileRecord",
+      "description": "Permanent study group file metadata inside /studyGroups/{groupId}/files/{fileId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uploaderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uploaderName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "fileUrl": { "type": "string", "maxLength": 1200 },
+        "fileType": { "type": "string", "maxLength": 120 },
+        "fileSize": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "uploaderUid", "uploaderName", "title", "fileName", "fileUrl", "fileType", "fileSize", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "DirectConversationRecord": {
+      "title": "DirectConversationRecord",
+      "description": "Direct message thread restricted to its 2 participants and Super Admin safety moderation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantUids": { "type": "array" },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantUids", "lastMessage", "updatedAt"]
+    },
+    "DirectMessageRecord": {
+      "title": "DirectMessageRecord",
+      "description": "Direct message record inside /directConversations/{convId}/messages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentUrl": { "type": "string", "maxLength": 1200 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderUid", "recipientUid", "content", "attachmentName", "attachmentUrl", "isDeleted", "createdAt"]
+    },
+    "UploadedFileRecord": {
+      "title": "UploadedFileRecord",
+      "description": "Permanent record of files uploaded to Firebase Storage / server storage.",
+      "type": "object",
+      "properties": {
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "integer" },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "downloadUrl": { "type": "string", "maxLength": 1200 },
+        "storageProvider": { "type": "string", "enum": ["firebase_storage", "firestore_fallback", "server_uploads"] },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fileId",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "storagePath",
+        "downloadUrl",
+        "storageProvider",
+        "uploadedByUid",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RewardsLedgerRecord": {
+      "title": "RewardsLedgerRecord",
+      "description": "Permanent points transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetInternalId": { "type": "string", "maxLength": 128 },
+        "points": { "type": "integer" },
+        "reason": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["homework", "quiz", "study", "community", "bonus"] },
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "points", "reason", "category", "adminUid", "createdAt"]
+    },
+    "BadgeCatalogRecord": {
+      "title": "BadgeCatalogRecord",
+      "description": "Custom or system badge definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "icon": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "maxLength": 40 },
+        "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "isDeleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "icon", "category", "rarity", "isDeleted", "updatedAt"]
+    },
+    "StudentBadgeRecord": {
+      "title": "StudentBadgeRecord",
+      "description": "Unlocked badge stored under /users/{userId}/badges/{badgeId}.",
+      "type": "object",
+      "properties": {
+        "badgeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "badgeName": { "type": "string", "maxLength": 100 },
+        "awardedByName": { "type": "string", "maxLength": 120 },
+        "awardedByUid": { "type": "string", "maxLength": 128 },
+        "reasonMessage": { "type": "string", "maxLength": 400 },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["badgeId", "userId", "awardedByName", "reasonMessage", "unlockedAt"]
+    },
+    "AiConversationRecord": {
+      "title": "AiConversationRecord",
+      "description": "Permanent AI study assistant conversation history scoped per student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "messagesJson": { "type": "string", "maxLength": 100000 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subjectId", "title", "messagesJson", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "FileBlobRecord": {
+      "title": "FileBlobRecord",
+      "description": "Size-capped base64 document blob fallback when Firebase Storage bucket is not yet initialized.",
+      "type": "object",
+      "properties": {
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "base64Data": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fileId", "mimeType", "base64Data", "uploadedByUid", "isDeleted", "createdAt"]
+    },
+    "AdminAuditLogRecord": {
+      "title": "AdminAuditLogRecord",
+      "description": "Immutable append-only audit log of all administrative mutations, soft deletes, and restores.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminRole": { "type": "string", "enum": ["super_admin", "admin"] },
+        "actionType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "adminUid", "adminRole", "actionType", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "ModerationCase": {
+      "title": "ModerationCase",
+      "description": "Community safety report and moderation review record.",
+      "type": "object",
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["message", "file", "user", "group", "direct_message", "community_message", "community_poll"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedUserUid": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "under_review", "escalated", "resolved", "dismissed"] },
+        "escalatedToSuperAdmin": { "type": "boolean" },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "resolutionAction": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "caseId",
+        "targetType",
+        "targetId",
+        "reporterUid",
+        "reportedUserUid",
+        "reason",
+        "status",
+        "escalatedToSuperAdmin",
+        "reviewedByUid",
+        "resolutionAction",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationAuditLog": {
+      "title": "ModerationAuditLog",
+      "description": "Immutable, append-only audit log entry recording administrator moderation and governance actions.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminRole": { "type": "string", "enum": ["super_admin", "admin"] },
+        "actionType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "affectedUserUid": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "moderationCaseId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "logId",
+        "adminUid",
+        "adminRole",
+        "actionType",
+        "targetType",
+        "targetId",
+        "affectedUserUid",
+        "reason",
+        "moderationCaseId",
+        "createdAt"
+      ]
+    },
+    "ClassCommunityGroup": {
+      "title": "ClassCommunityGroup",
+      "description": "Main Year 10 – Class 10 D group metadata and permission settings (no PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "isPrivate": { "type": "boolean" },
+        "allowStudentPosts": { "type": "boolean" },
+        "allowFileSharing": { "type": "boolean" },
+        "allowVoiceNotes": { "type": "boolean" },
+        "allowPolls": { "type": "boolean" },
+        "allowReactions": { "type": "boolean" },
+        "requireStudentNumberToPost": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "avatarUrl",
+        "allowStudentPosts",
+        "allowFileSharing",
+        "allowVoiceNotes",
+        "allowPolls",
+        "allowReactions",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "ClassCommunityModerator": {
+      "title": "ClassCommunityModerator",
+      "description": "Delegated group moderator entry for the Class Community.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "internalUserId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "assignedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "assignedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "assignedByUid", "assignedAt"]
+    },
+    "ClassCommunityMember": {
+      "title": "ClassCommunityMember",
+      "description": "Girls Group explicit membership allowlist record managed exclusively by the Super Admin.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "enum": ["girls_10d"] },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "internalUserId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "studentNumber": { "type": "string", "maxLength": 40 },
+        "addedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "internalUserId", "fullName", "studentNumber", "addedByUid", "addedAt"]
+    },
+    "ClassCommunityMemberStatus": {
+      "title": "ClassCommunityMemberStatus",
+      "description": "Per-member moderation status (active/muted/removed) within a Class Community group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "internalUserId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "muted", "removed"] },
+        "reason": { "type": "string", "maxLength": 300 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "internalUserId", "status", "reason", "updatedByUid", "updatedAt"]
+    },
+    "ClassCommunityMessage": {
+      "title": "ClassCommunityMessage",
+      "description": "Real-time WhatsApp-style Class Community message (no student email or phone).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderAvatar": { "type": "string", "maxLength": 600 },
+        "senderRole": { "type": "string", "enum": ["student", "admin", "super_admin"] },
+        "messageType": { "type": "string", "enum": ["text", "file", "voice", "poll", "system"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "forwardedFromId": { "type": "string", "maxLength": 128 },
+        "mentions": { "type": "array" },
+        "attachmentFileId": { "type": "string", "maxLength": 128 },
+        "attachmentUrl": { "type": "string", "maxLength": 1200 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentMime": { "type": "string", "maxLength": 120 },
+        "attachmentSize": { "type": "integer" },
+        "attachmentCategory": { "type": "string", "maxLength": 40 },
+        "voiceFileId": { "type": "string", "maxLength": 128 },
+        "voiceUrl": { "type": "string", "maxLength": 1200 },
+        "voiceName": { "type": "string", "maxLength": 255 },
+        "voiceMime": { "type": "string", "maxLength": 120 },
+        "voiceSize": { "type": "integer" },
+        "voiceDuration": { "type": "integer" },
+        "isImportant": { "type": "boolean" },
+        "isPinned": { "type": "boolean" },
+        "isEdited": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "deletedReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "groupId",
+        "senderUid",
+        "senderName",
+        "senderAvatar",
+        "senderRole",
+        "messageType",
+        "content",
+        "replyToId",
+        "forwardedFromId",
+        "mentions",
+        "attachmentUrl",
+        "attachmentName",
+        "attachmentMime",
+        "voiceUrl",
+        "voiceDuration",
+        "isImportant",
+        "isPinned",
+        "isEdited",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassCommunityReaction": {
+      "title": "ClassCommunityReaction",
+      "description": "Per-user emoji reaction stored on a Class Community message.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "emoji": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "groupId", "userId", "userName", "emoji", "updatedAt"]
+    },
+    "ClassCommunityPoll": {
+      "title": "ClassCommunityPoll",
+      "description": "Live Class Community poll synchronized with group messages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByInternalId": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 800 },
+        "allowMultiple": { "type": "boolean" },
+        "isAnonymous": { "type": "boolean" },
+        "allowVoteChange": { "type": "boolean" },
+        "closesAt": { "type": "string", "maxLength": 40 },
+        "isClosed": { "type": "boolean" },
+        "totalVotes": { "type": "integer" },
+        "optionsSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "groupId",
+        "messageId",
+        "createdByUid",
+        "question",
+        "description",
+        "allowMultiple",
+        "isAnonymous",
+        "allowVoteChange",
+        "isClosed",
+        "totalVotes",
+        "optionsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassCommunityPollVote": {
+      "title": "ClassCommunityPollVote",
+      "description": "Per-user vote record enforcing duplicate-vote prevention.",
+      "type": "object",
+      "properties": {
+        "pollId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "optionIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pollId", "userId", "optionIds", "updatedAt"]
+    },
+    "ClassCommunityReadState": {
+      "title": "ClassCommunityReadState",
+      "description": "Per-user last read message pointer within a Class Community group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lastReadMessageId": { "type": "string", "maxLength": 128 },
+        "lastReadAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "lastReadMessageId", "lastReadAt", "updatedAt"]
+    },
+    "StudyGroupMemberRecord": {
+      "title": "StudyGroupMemberRecord",
+      "description": "Permanent study group membership record under /studyGroups/{groupId}/members/{memberId}.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "internalUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "userId", "internalUserId", "fullName", "role", "joinedAt"]
+    },
+    "StudyGroupSessionRecord": {
+      "title": "StudyGroupSessionRecord",
+      "description": "Permanent live study session record under /studyGroups/{groupId}/sessions/{sessionId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 300 },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["scheduled", "active", "ended"] },
+        "startedAt": { "type": "string", "maxLength": 40 },
+        "endedAt": { "type": "string", "maxLength": 40 },
+        "pinnedFileId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "title", "topic", "hostUid", "status", "startedAt", "endedAt", "pinnedFileId", "createdAt", "updatedAt"]
+    },
+    "StudyGroupTimerRecord": {
+      "title": "StudyGroupTimerRecord",
+      "description": "Shared study group focus timer state under /studyGroups/{groupId}/workspace/timer.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["focus", "break", "custom"] },
+        "label": { "type": "string", "maxLength": 120 },
+        "durationSeconds": { "type": "integer" },
+        "remainingSeconds": { "type": "integer" },
+        "status": { "type": "string", "enum": ["running", "paused"] },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "mode", "label", "durationSeconds", "remainingSeconds", "status", "updatedByUid", "updatedAt"]
+    },
+    "WhiteboardStrokeRecord": {
+      "title": "WhiteboardStrokeRecord",
+      "description": "Collaborative study whiteboard stroke stored under /studyGroups/{groupId}/whiteboard/{strokeId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "tool": { "type": "string", "maxLength": 30 },
+        "color": { "type": "string", "maxLength": 24 },
+        "size": { "type": "integer" },
+        "pointsJson": { "type": "string", "maxLength": 25000 },
+        "textContent": { "type": "string", "maxLength": 500 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "authorUid", "authorName", "tool", "color", "size", "pointsJson", "textContent", "isDeleted", "createdAt"]
+    },
+    "BirthdayWishRecord": {
+      "title": "BirthdayWishRecord",
+      "description": "Permanent birthday wish saved under /birthdayWishes/{wishId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientInternalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 500 },
+        "wishYear": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "recipientInternalId", "recipientUid", "message", "wishYear", "createdAt"]
+    },
+    "UserBlockRecord": {
+      "title": "UserBlockRecord",
+      "description": "Owner-isolated user safety block list entry under /userBlocks/{blockId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "blockedInternalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "blockedFirebaseUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "blockerUid", "blockedInternalId", "blockedFirebaseUid", "createdAt"]
+    },
+    "SystemBackupRecord": {
+      "title": "SystemBackupRecord",
+      "description": "Super Admin permanent platform backup snapshot metadata under /systemBackups/{backupId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "itemCountsJson": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "createdByUid", "summary", "itemCountsJson", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Startup Firestore connection check document."
+    },
+    "/config/super_admin": {
+      "schema": { "$ref": "#/entities/SuperAdminConfig" },
+      "description": "Pinned Super Admin UID binding document (/config/super_admin)."
+    },
+    "/config/community": {
+      "schema": { "$ref": "#/entities/CommunitySettings" },
+      "description": "Community moderation settings and privacy disclosure document (/config/community)."
+    },
+    "/config/class_settings": {
+      "schema": { "$ref": "#/entities/ClassSettings" },
+      "description": "Class metadata, IGCSE countdown, and global website configuration (/config/class_settings)."
+    },
+    "/config/global_theme": {
+      "schema": { "$ref": "#/entities/GlobalThemeConfig" },
+      "description": "Super Admin controlled global theme mode and birthday celebration settings (/config/global_theme)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRegistryEntry" },
+      "description": "Authoritative delegated administrator role registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicStudentProfile" },
+      "description": "Public/class-scoped student profile metadata without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateStudentInfo" },
+      "description": "Private student PII (/private/info) and annual birthday celebration display state (/private/birthday_state) isolated from classmates."
+    },
+    "/users/{userId}/badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/StudentBadgeRecord" },
+      "description": "Unlocked badges awarded to the student."
+    },
+    "/users/{userId}/aiConversations/{convId}": {
+      "schema": { "$ref": "#/entities/AiConversationRecord" },
+      "description": "Owner-isolated AI Study Assistant conversations."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/SubjectRecord" },
+      "description": "Permanent IGCSE subject catalog."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonRecord" },
+      "description": "Permanent lessons, revision notes, and study library materials."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkRecord" },
+      "description": "Permanent published homework assignments."
+    },
+    "/homework/{homeworkId}/submissions/{userId}": {
+      "schema": { "$ref": "#/entities/HomeworkSubmissionRecord" },
+      "description": "Permanent per-student homework completion and submission records."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Permanent quizzes and structured questions."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptRecord" },
+      "description": "Permanent student quiz results and grading history."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Permanent exam schedule records."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRecord" },
+      "description": "Permanent class announcements."
+    },
+    "/timetableSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlotRecord" },
+      "description": "Permanent class timetable periods."
+    },
+    "/calendarEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEventRecord" },
+      "description": "Permanent school calendar and class events."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroupRecord" },
+      "description": "Permanent study groups."
+    },
+    "/studyGroups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMessageRecord" },
+      "description": "Permanent study group chat messages."
+    },
+    "/studyGroups/{groupId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/StudyGroupFileRecord" },
+      "description": "Permanent study group shared files."
+    },
+    "/directConversations/{convId}": {
+      "schema": { "$ref": "#/entities/DirectConversationRecord" },
+      "description": "Direct message thread metadata."
+    },
+    "/directConversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessageRecord" },
+      "description": "Direct messages between two participants."
+    },
+    "/uploadedFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/UploadedFileRecord" },
+      "description": "Permanent registry of uploaded files and download URLs."
+    },
+    "/fileBlobs/{fileId}": {
+      "schema": { "$ref": "#/entities/FileBlobRecord" },
+      "description": "Size-capped fallback storage for uploaded study documents when Storage bucket is unavailable."
+    },
+    "/rewardsLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/RewardsLedgerRecord" },
+      "description": "Permanent points ledger entries."
+    },
+    "/badgesCatalog/{badgeId}": {
+      "schema": { "$ref": "#/entities/BadgeCatalogRecord" },
+      "description": "Permanent custom & achievement badge definitions."
+    },
+    "/adminAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLogRecord" },
+      "description": "Permanent append-only audit log of administrator create, edit, soft-delete, and restore actions."
+    },
+    "/moderationCases/{caseId}": {
+      "schema": { "$ref": "#/entities/ModerationCase" },
+      "description": "Community safety report and moderation review cases."
+    },
+    "/moderationAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ModerationAuditLog" },
+      "description": "Permanent append-only audit log of all administrator moderation actions."
+    },
+    "/users/{userId}/communityPrefs/{docId}": {
+      "schema": { "$ref": "#/entities/CommunityPrefsRecord" },
+      "description": "Owner-isolated Class Community notification preferences (/users/{userId}/communityPrefs/prefs)."
+    },
+    "/studyGroups/{groupId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMemberRecord" },
+      "description": "Study group member roster records."
+    },
+    "/studyGroups/{groupId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudyGroupSessionRecord" },
+      "description": "Live study session records for a study group."
+    },
+    "/studyGroups/{groupId}/workspace/{docId}": {
+      "schema": { "$ref": "#/entities/StudyGroupTimerRecord" },
+      "description": "Shared study group workspace timer document (/workspace/timer)."
+    },
+    "/studyGroups/{groupId}/whiteboard/{strokeId}": {
+      "schema": { "$ref": "#/entities/WhiteboardStrokeRecord" },
+      "description": "Collaborative study whiteboard strokes."
+    },
+    "/birthdayWishes/{wishId}": {
+      "schema": { "$ref": "#/entities/BirthdayWishRecord" },
+      "description": "Permanent annual birthday wishes sent to classmates."
+    },
+    "/userBlocks/{blockId}": {
+      "schema": { "$ref": "#/entities/UserBlockRecord" },
+      "description": "Owner-isolated user safety block list entries."
+    },
+    "/systemBackups/{backupId}": {
+      "schema": { "$ref": "#/entities/SystemBackupRecord" },
+      "description": "Super Admin platform backup snapshot audit records."
+    },
+    "/classCommunity/{groupId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityGroup" },
+      "description": "Class Community and private Girls Group metadata and permission settings."
+    },
+    "/classCommunity/{groupId}/moderators/{userId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityModerator" },
+      "description": "Authorized Class Community / Girls Group moderators."
+    },
+    "/classCommunity/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityMember" },
+      "description": "Explicit membership allowlist for the private Girls Group (girls_10d)."
+    },
+    "/classCommunity/{groupId}/memberStatuses/{userId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityMemberStatus" },
+      "description": "Member mute/removal moderation status inside Class Community / Girls Group."
+    },
+    "/classCommunity/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityMessage" },
+      "description": "Class Community / Girls Group messages, replies, attachments, and voice notes."
+    },
+    "/classCommunity/{groupId}/messages/{messageId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityReaction" },
+      "description": "Per-user emoji reactions on a Class Community / Girls Group message."
+    },
+    "/classCommunity/{groupId}/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityPoll" },
+      "description": "Class Community / Girls Group live polls."
+    },
+    "/classCommunity/{groupId}/polls/{pollId}/votes/{userId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityPollVote" },
+      "description": "Duplicate-protected per-user poll votes."
+    },
+    "/classCommunity/{groupId}/readState/{userId}": {
+      "schema": { "$ref": "#/entities/ClassCommunityReadState" },
+      "description": "Owner-isolated unread message cursor for a Class Community group."
+    }
+  }
+}

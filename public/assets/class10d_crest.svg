@@ -1,0 +1,59 @@
+<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldGrad" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1B3A" />
+      <stop offset="100%" stop-color="#162D5A" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="20" y1="10" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE192" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#AA8010" />
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Outer Navy Shield with Gold Border -->
+  <path
+    d="M64 7L113 24.5V63C113 93 91.8 114.6 64 121C36.2 114.6 15 93 15 63V24.5L64 7Z"
+    fill="url(#shieldGrad)"
+    stroke="url(#goldGrad)"
+    stroke-width="4.8"
+    filter="url(#glow)"
+  />
+
+  <!-- Inner Gold Inset Line -->
+  <path
+    d="M64 17L103.6 31.2V63C103.6 87 86.2 104.8 64 110.6C41.8 104.8 24.4 87 24.4 63V31.2L64 17Z"
+    stroke="#F3D37A"
+    stroke-opacity="0.4"
+    stroke-width="2.4"
+  />
+
+  <!-- Gold Academic Open Book Base -->
+  <path
+    d="M38 82C46 78 55 78 64 83C73 78 82 78 90 82V92C82 88 73 88 64 93C55 88 46 88 38 92V82Z"
+    fill="url(#goldGrad)"
+  />
+
+  <!-- Class 10 D Monogram -->
+  <text
+    x="64"
+    y="67"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-size="27"
+    font-weight="800"
+    font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif"
+    letter-spacing="1.2"
+  >
+    10D
+  </text>
+
+  <!-- Saint Fatima International School Crown / Star Motif -->
+  <path
+    d="M64 25L66.6 31.6L73.6 32.2L68.2 36.8L69.8 43.6L64 40L58.2 43.6L59.8 36.8L54.4 32.2L61.4 31.6L64 25Z"
+    fill="url(#goldGrad)"
+  />
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "YEAR 10 – CLASS 10 D | Saint Fatima International School",
+  "description": "Full-stack academic platform for Year 10 Class 10 D at Saint Fatima International School in Egypt preparing for the IGCSE May/June 2027 examination session.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

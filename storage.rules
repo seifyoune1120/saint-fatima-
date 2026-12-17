@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticatedUser() {
+      return request.auth != null &&
+        request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isSafeUploadPayload() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 25 * 1024 * 1024 &&
+        request.resource.contentType != null &&
+        request.resource.contentType.matches(
+          '^(image/(png|jpeg|jpg|webp|gif)|application/pdf|application/msword|application/vnd\\.openxmlformats-officedocument\\..*|application/vnd\\.ms-.*|text/plain|text/csv|audio/.*|application/octet-stream)$'
+        );
+    }
+
+    match /class-10-d/uploads/{fileId}/{fileName} {
+      allow read: if isAuthenticatedUser() &&
+        fileId.matches('^[a-zA-Z0-9_\\-]{1,128}$') &&
+        fileName.matches('^[a-zA-Z0-9._\\-]{1,120}$');
+      allow write: if isAuthenticatedUser() &&
+        fileId.matches('^[a-zA-Z0-9_\\-]{1,128}$') &&
+        fileName.matches('^[a-zA-Z0-9._\\-]{1,120}$') &&
+        isSafeUploadPayload();
+    }
+
+    match /class-10-d/community/{groupId}/{fileId}/{fileName} {
+      allow read: if isAuthenticatedUser() &&
+        groupId in ['main_10d', 'girls_10d'] &&
+        fileId.matches('^[a-zA-Z0-9_\\-]{1,128}$') &&
+        fileName.matches('^[a-zA-Z0-9._\\-]{1,120}$');
+      allow write: if isAuthenticatedUser() &&
+        groupId in ['main_10d', 'girls_10d'] &&
+        fileId.matches('^[a-zA-Z0-9_\\-]{1,128}$') &&
+        fileName.matches('^[a-zA-Z0-9._\\-]{1,120}$') &&
+        isSafeUploadPayload();
+    }
+  }
+}
